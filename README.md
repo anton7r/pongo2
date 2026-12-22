@@ -117,6 +117,13 @@ Please add your project to this list and send me a pull request when you've deve
 
 [I'm compiling a list of pongo2 users](https://github.com/flosch/pongo2/issues/241). Add your project or company!
 
+## Smaller binaries
+
+Templates can call any exported method by name, so Go's linker has to keep all of them, in every
+package of your program. If your templates call no methods, build with `-tags pongo2_nomethods`:
+`{{ user.Method }}` is then empty, like a missing field. Fields, maps and functions in the context
+work as before. It only helps when nothing else in the program looks methods up by name.
+
 ## API-usage examples
 
 Please see the documentation for a full list of provided API methods.

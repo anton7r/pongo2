@@ -286,7 +286,7 @@ func (vr *variableResolver) resolve(ctx *ExecutionContext) (*Value, error) {
 			// Problem with resolving the pointer is we're changing the receiver
 			isFunc := false
 			if part.typ == varTypeIdent {
-				funcValue := current.MethodByName(part.s)
+				funcValue := methodByName(current, part.s)
 				if funcValue.IsValid() {
 					current = funcValue
 					isFunc = true
