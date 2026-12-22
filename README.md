@@ -208,6 +208,13 @@ if err != nil {
 fmt.Println(out) // Output: Hello Florian!
 ```
 
+## Smaller binaries
+
+Templates can call any exported method by name, so Go's linker has to keep all of them, in every
+package of your program. If your templates call no methods, build with `-tags pongo2_nomethods`:
+`{{ user.Method }}` is then empty, like a missing field. Fields, maps, functions in the context and
+`block.Super` work as before. It only helps when nothing else in the program looks methods up by name.
+
 ## Example server-usage (template file)
 
 ```go

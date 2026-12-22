@@ -575,7 +575,7 @@ func hasNilEmbeddedMethod(v reflect.Value, name string, depth int) bool {
 
 // resolveCachedIdent resolves a struct field or method using a cached lookup entry.
 func resolveCachedIdent(current reflect.Value, name string, c *identLookupCache) (reflect.Value, boundMethodKind, bool) {
-	if c.methodIndex >= 0 {
+	if methodCalls && c.methodIndex >= 0 {
 		if c.isValueMethod && current.Kind() == reflect.Pointer && current.IsNil() {
 			return reflect.Value{}, methodNone, true
 		}
@@ -620,7 +620,10 @@ func (vr *variableResolver) resolveNextPart(
 
 		// Check for method call first; in a set with method calls banned only
 		// block.Super is ever cached, so the cache above returns no other.
-		if origType.NumMethod() > 0 {
+		if !methodCalls && origType == typeOfBlockInformation && part.s == "Super" {
+			return current.MethodByName("Super"), methodBound, false, nil // the linker keeps only methods with this name
+		}
+		if methodCalls && origType.NumMethod() > 0 {
 			if m, ok := origType.MethodByName(part.s); ok {
 				// block.Super is the engine's own method and stays available.
 				if ctx.template.set.methodCallsBanned.Load() && origType != typeOfBlockInformation {
