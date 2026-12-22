@@ -45,6 +45,10 @@ type Parser struct {
 	// depth counts the nesting levels (tags, sub-expressions and chained
 	// operators) entered so far; see maxParseDepth.
 	depth int
+
+	// for Options.TrimWhitespace, see stripWhitespace
+	htmlInQuote  rune
+	htmlLastChar rune
 }
 
 // maxParseDepth limits how deeply tags and expressions may nest, including

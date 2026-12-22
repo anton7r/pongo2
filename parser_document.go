@@ -9,6 +9,9 @@ func (p *Parser) parseDocElement() (INode, error) {
 	switch t.Typ {
 	case TokenHTML:
 		if !t.verbatim {
+			if p.template.Options.TrimWhitespace {
+				t.Val, p.htmlInQuote, p.htmlLastChar = stripWhitespace(t.Val, p.htmlInQuote, p.htmlLastChar)
+			}
 			if left := p.PeekTypeN(-1, TokenSymbol); left != nil && left.TrimWhitespaces {
 				t.Val = strings.TrimLeft(t.Val, tokenSpaceChars)
 			}
